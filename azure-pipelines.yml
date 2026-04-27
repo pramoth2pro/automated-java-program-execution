@@ -1,0 +1,15 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- checkout: self
+
+- script: |
+    echo "Compiling Java program..."
+    javac src/helloWorld/HelloWorld.java
+    echo "Running Java program..."
+    java -cp src/helloWorld HelloWorld
+  displayName: 'Compile and Run Java Program'
